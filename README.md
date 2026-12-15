@@ -62,7 +62,7 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m cedar.train \
   --data data/uci350.csv --output runs/reproduction
 ```
 
-The downloader verifies the expected source hash. A new output directory prevents accidental overwriting of the recorded experiment. Serve a new run with `CEDAR_ARTIFACT_DIR=runs/reproduction/artifacts`.
+The downloader verifies the expected source hash. The output path must not already exist, even as an empty directory or symlink. Choose a fresh path for each attempt so interrupted runs and recorded experiments are preserved. Serve a new run with `CEDAR_ARTIFACT_DIR=runs/reproduction/artifacts`.
 
 ## Container
 

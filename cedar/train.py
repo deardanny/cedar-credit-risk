@@ -153,10 +153,10 @@ https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
 
 def train(data_path: Path, output: Path, seed=42):
     artifact_dir = output / "artifacts"
-    if (artifact_dir / "manifest.json").exists():
-        raise ValueError("An experiment already exists here. Use a new --output directory.")
-    output.mkdir(parents=True, exist_ok=True)
-    artifact_dir.mkdir(exist_ok=True)
+    if output.exists() or output.is_symlink():
+        raise ValueError("Output path already exists. Use a new --output directory.")
+    output.mkdir(parents=True)
+    artifact_dir.mkdir()
     frame = load_data(data_path)
     splits = make_splits(frame, seed)
     subsets = {name: frame.loc[splits.split == name] for name in ("train", "calibration", "validation", "test")}
